@@ -68,11 +68,6 @@ func lookupException(s string) string {
 	return lookupFolded(s, exceptionMap, exceptionFoldMap)
 }
 
-// isValidLicenseOrException checks if the string is a valid license or exception.
-func isValidLicenseOrException(s string) bool {
-	return lookupLicense(s) != "" || lookupException(s) != ""
-}
-
 func makeFoldMap(source map[string]string) map[uint64][]string {
 	result := make(map[uint64][]string, len(source))
 	for _, canonical := range source {
