@@ -29,7 +29,8 @@ func TestLicenseDataParses(t *testing.T) {
 				continue
 			}
 			expression := key
-			if entry.IsException && lookupLicense(key) == "" {
+			// ScanCode and SPDX can disagree on whether a key is an exception.
+			if lookupLicense(key) == "" && (entry.IsException || lookupException(key) != "") {
 				expression = "GPL-2.0-only WITH " + key
 			}
 			if _, err := ParseSyntax(expression); err != nil {
