@@ -1463,6 +1463,14 @@
     "is_deprecated": false
   },
   {
+    "license_key": "atc-game",
+    "category": "Permissive",
+    "spdx_license_key": "atc-game",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
     "license_key": "ati-eula",
     "category": "Proprietary Free",
     "spdx_license_key": "LicenseRef-scancode-ati-eula",
@@ -2171,8 +2179,10 @@
   {
     "license_key": "brian-gladman-3-clause",
     "category": "Permissive",
-    "spdx_license_key": "LicenseRef-scancode-brian-gladman-3-clause",
-    "other_spdx_license_keys": [],
+    "spdx_license_key": "Brian-Gladman-3-Clause-no-conversion",
+    "other_spdx_license_keys": [
+      "LicenseRef-scancode-brian-gladman-3-clause"
+    ],
     "is_exception": false,
     "is_deprecated": false
   },
@@ -2479,6 +2489,14 @@
     "is_deprecated": false
   },
   {
+    "license_key": "bsd-3-clause-openwebui",
+    "category": "Permissive",
+    "spdx_license_key": "BSD-3-Clause-OpenWebUI",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
     "license_key": "bsd-3-clause-sun",
     "category": "Permissive",
     "spdx_license_key": "BSD-3-Clause-Sun",
@@ -2532,6 +2550,14 @@
     "license_key": "bsd-artwork",
     "category": "Permissive",
     "spdx_license_key": "LicenseRef-scancode-bsd-artwork",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
+    "license_key": "bsd-ask-to-endorse",
+    "category": "Permissive",
+    "spdx_license_key": "BSD-ask-to-endorse",
     "other_spdx_license_keys": [],
     "is_exception": false,
     "is_deprecated": false
@@ -2693,8 +2719,10 @@
   {
     "license_key": "bsd-no-disclaimer-unmodified",
     "category": "Permissive",
-    "spdx_license_key": "LicenseRef-scancode-bsd-no-disclaimer-unmodified",
-    "other_spdx_license_keys": [],
+    "spdx_license_key": "BSD-Source-Code-no-disclaimer",
+    "other_spdx_license_keys": [
+      "LicenseRef-scancode-bsd-no-disclaimer-unmodified"
+    ],
     "is_exception": false,
     "is_deprecated": false
   },
@@ -2818,6 +2846,14 @@
     "is_deprecated": false
   },
   {
+    "license_key": "bsd-source-alt-gpl",
+    "category": "Permissive",
+    "spdx_license_key": "BSD-Source-alt-GPL",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
     "license_key": "bsd-source-code",
     "category": "Permissive",
     "spdx_license_key": "BSD-Source-Code",
@@ -2862,8 +2898,10 @@
   {
     "license_key": "bsd-unchanged",
     "category": "Permissive",
-    "spdx_license_key": "LicenseRef-scancode-bsd-unchanged",
-    "other_spdx_license_keys": [],
+    "spdx_license_key": "BSD-2-Clause-pos-unchanged",
+    "other_spdx_license_keys": [
+      "LicenseRef-scancode-bsd-unchanged"
+    ],
     "is_exception": false,
     "is_deprecated": false
   },
@@ -2939,6 +2977,14 @@
     "license_key": "budibase-sqs-2023",
     "category": "Proprietary Free",
     "spdx_license_key": "LicenseRef-scancode-budibase-sqs-2023",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
+    "license_key": "bugroff",
+    "category": "Permissive",
+    "spdx_license_key": "Bugroff",
     "other_spdx_license_keys": [],
     "is_exception": false,
     "is_deprecated": false
@@ -3355,6 +3401,14 @@
     "license_key": "cc-by-nc-3.0-de",
     "category": "Non-Commercial",
     "spdx_license_key": "CC-BY-NC-3.0-DE",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
+    "license_key": "cc-by-nc-3.0-igo",
+    "category": "Non-Commercial",
+    "spdx_license_key": "CC-BY-NC-3.0-IGO",
     "other_spdx_license_keys": [],
     "is_exception": false,
     "is_deprecated": false
@@ -6473,6 +6527,14 @@
     "is_deprecated": false
   },
   {
+    "license_key": "fdk-mpeg-h",
+    "category": "Permissive",
+    "spdx_license_key": "FDK-MPEG-H",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
     "license_key": "ferguson-twofish",
     "category": "Permissive",
     "spdx_license_key": "Ferguson-Twofish",
@@ -7789,8 +7851,10 @@
   {
     "license_key": "google-patent-license-webm",
     "category": "Patent License",
-    "spdx_license_key": "LicenseRef-scancode-google-patent-license-webm",
-    "other_spdx_license_keys": [],
+    "spdx_license_key": "Google-Patent-WebM",
+    "other_spdx_license_keys": [
+      "LicenseRef-scancode-google-patent-license-webm"
+    ],
     "is_exception": false,
     "is_deprecated": false
   },
@@ -8818,6 +8882,14 @@
     "is_deprecated": false
   },
   {
+    "license_key": "hippocratic-3.0-core",
+    "category": "Free Restricted",
+    "spdx_license_key": "Hippocratic-3.0-core",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
     "license_key": "historical",
     "category": "Permissive",
     "spdx_license_key": "HPND",
@@ -9530,6 +9602,14 @@
     "license_key": "infonode-1.1",
     "category": "Commercial",
     "spdx_license_key": "LicenseRef-scancode-infonode-1.1",
+    "other_spdx_license_keys": [],
+    "is_exception": false,
+    "is_deprecated": false
+  },
+  {
+    "license_key": "informatica",
+    "category": "Permissive",
+    "spdx_license_key": "Informatica",
     "other_spdx_license_keys": [],
     "is_exception": false,
     "is_deprecated": false
@@ -13719,8 +13799,10 @@
   {
     "license_key": "mvt-1.1",
     "category": "Free Restricted",
-    "spdx_license_key": "LicenseRef-scancode-mvt-1.1",
-    "other_spdx_license_keys": [],
+    "spdx_license_key": "MVT-1.1",
+    "other_spdx_license_keys": [
+      "LicenseRef-scancode-mvt-1.1"
+    ],
     "is_exception": false,
     "is_deprecated": false
   },
@@ -18971,6 +19053,14 @@
     "other_spdx_license_keys": [
       "LicenseRef-scancode-spell-checker-exception-lgpl-2.1-plus"
     ],
+    "is_exception": true,
+    "is_deprecated": false
+  },
+  {
+    "license_key": "spelling-provider-lgpl-exception",
+    "category": "Copyleft Limited",
+    "spdx_license_key": "Spelling-Provider-LGPL-exception",
+    "other_spdx_license_keys": [],
     "is_exception": true,
     "is_deprecated": false
   },
