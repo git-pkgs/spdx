@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"strings"
-	"unicode"
 )
 
 // Expression represents a parsed SPDX expression.
@@ -199,7 +198,7 @@ type lexer struct {
 }
 
 func (l *lexer) skipWhitespace() {
-	for l.pos < len(l.input) && unicode.IsSpace(rune(l.input[l.pos])) {
+	for l.pos < len(l.input) && isSpaceByte(l.input[l.pos]) {
 		l.pos++
 	}
 }
@@ -229,7 +228,7 @@ func (l *lexer) next() (token, error) {
 	start := l.pos
 	for l.pos < len(l.input) {
 		ch := l.input[l.pos]
-		if unicode.IsSpace(rune(ch)) || ch == '(' || ch == ')' || ch == '+' {
+		if isSpaceByte(ch) || ch == '(' || ch == ')' || ch == '+' {
 			break
 		}
 		l.pos++
