@@ -3,6 +3,7 @@ package spdx
 import (
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // ParseLax parses an SPDX expression with lax handling of informal license names.
@@ -86,9 +87,9 @@ func isSpaceByte(character byte) bool {
 	switch character {
 	case ' ', '\t', '\n', '\r', '\v', '\f':
 		return true
-	default:
-		return unicode.IsSpace(rune(character))
 	}
+	// Only non-ASCII bytes can be Unicode spaces such as U+0085 or U+00A0.
+	return character >= utf8.RuneSelf && unicode.IsSpace(rune(character))
 }
 
 // tokenNormalizer holds state for normalizing a stream of tokens.
@@ -235,31 +236,30 @@ func normalizeLicenseWords(words []string) (string, error) {
 	}
 
 	joined := strings.Join(words, " ")
-	var starts [maxLicenseWords]int
-	offset := 0
-	for i, word := range words {
-		starts[i] = offset
-		offset += len(word) + 1
-	}
 
 	// Try to match progressively longer spans from the start.
 	var result strings.Builder
 	var firstResult string
+	start := 0
 	i := 0
 
 	for i < len(words) {
 		matched := false
+		candidateEnd := len(joined)
 
 		// Try longest span first, working backwards
 		for end := len(words); end > i; end-- {
-			candidateEnd := starts[end-1] + len(words[end-1])
-			candidate := joined[starts[i]:candidateEnd]
+			if end < len(words) {
+				candidateEnd -= len(words[end]) + 1
+			}
+			candidate := joined[start:candidateEnd]
 
 			// Try direct normalization
 			normalized, err := Normalize(candidate)
 			if err == nil {
 				firstResult = appendNormalizedResult(&result, firstResult, normalized)
 				i = end
+				start = candidateEnd + 1
 				matched = true
 				break
 			}
@@ -275,6 +275,7 @@ func normalizeLicenseWords(words []string) (string, error) {
 						upgradeGPL(normalized+"+"),
 					)
 					i = end
+					start = candidateEnd + 1
 					matched = true
 					break
 				}
