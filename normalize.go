@@ -115,11 +115,7 @@ func foldHashParts(parts ...string) uint64 {
 	hash := uint64(offset64)
 	for _, part := range parts {
 		for i := 0; i < len(part); i++ {
-			character := part[i]
-			if character >= 'A' && character <= 'Z' {
-				character += 'a' - 'A'
-			}
-			hash ^= uint64(character)
+			hash ^= uint64(foldTable[part[i]])
 			hash *= prime64
 		}
 	}
@@ -685,6 +681,13 @@ var lastResorts = []lastResort{
 }
 
 func init() {
+	for i := range foldTable {
+		foldTable[i] = byte(i)
+	}
+	for c := 'a'; c <= 'z'; c++ {
+		foldTable[c] = byte(c - ('a' - 'A'))
+	}
+
 	initMaps()
 
 	// Build transpositions from data with pre-computed fields
@@ -819,20 +822,15 @@ func containsFold(s, substring string) bool {
 	return indexFoldASCII(s, substring, 0) >= 0
 }
 
+// foldTable folds ASCII a-z to A-Z; every other byte maps to itself.
+var foldTable [256]byte
+
 func indexFoldASCII(s, substring string, start int) int {
 	limit := len(s) - len(substring)
 	for i := start; i <= limit; i++ {
 		matched := true
 		for j := 0; j < len(substring); j++ {
-			left := s[i+j]
-			right := substring[j]
-			if left >= 'a' && left <= 'z' {
-				left -= 'a' - 'A'
-			}
-			if right >= 'a' && right <= 'z' {
-				right -= 'a' - 'A'
-			}
-			if left != right {
+			if foldTable[s[i+j]] != foldTable[substring[j]] {
 				matched = false
 				break
 			}
